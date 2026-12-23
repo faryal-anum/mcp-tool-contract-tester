@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-tool-contract-tester"
+version = "1.0.0"
+description = "Contract testing for Model Context Protocol (MCP) tools: schema lint, AI agent safety guardrails, call validation and breaking-change detection in CI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Faryal Anum" }]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "contract-testing",
+  "ai-agents",
+  "agent-guardrails",
+  "tool-calling",
+  "llm-testing",
+  "software-testing",
+  "ci",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+mcp-contract-tester = "mcp_contract_tester.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faryal-anum/mcp-tool-contract-tester"
+Repository = "https://github.com/faryal-anum/mcp-tool-contract-tester"
+
+[tool.setuptools.packages.find]
+where = ["src"]
