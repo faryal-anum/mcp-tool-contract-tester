@@ -1,0 +1,150 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Search the user's notes by keyword and return matching titles with short snippets and their tags, newest first by default.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Maximum number of matching notes to return.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Keyword or phrase to search for inside note titles and bodies.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sort": {
+            "description": "Ordering applied to the matching notes.",
+            "enum": [
+              "newest",
+              "oldest",
+              "title"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_notes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a new note with a title and body, and return the identifier assigned to the stored note.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Full text content of the note in plain text or Markdown.",
+            "maxLength": 10000,
+            "type": "string"
+          },
+          "tags": {
+            "description": "Optional labels used to group related notes together.",
+            "items": {
+              "description": "One label, lowercase with hyphens between words.",
+              "maxLength": 40,
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "title": {
+            "description": "Short human readable title for the note.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "visibility": {
+            "description": "Who can see the note after it is created.",
+            "enum": [
+              "private",
+              "shared",
+              "archived"
+            ],
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "Whether the new note should stay pinned at the top of the list."
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ],
+        "type": "object"
+      },
+      "name": "create_note"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Permanently delete one note by its identifier. This cannot be undone, so explicit confirmation is required.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "Must be true to confirm the user really wants this note deleted.",
+            "type": "boolean"
+          },
+          "note_id": {
+            "description": "Identifier of the note to delete, as returned by search_notes.",
+            "maxLength": 64,
+            "pattern": "^note_[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note_id",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "name": "delete_note"
+    },
+    {
+      "name": "archive_note",
+      "description": "Move one note into the archive so it leaves the main list but can still be restored later.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "Identifier of the note to archive, as returned by search_notes.",
+            "pattern": "^note_[a-z0-9]+$",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "note_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ]
+}

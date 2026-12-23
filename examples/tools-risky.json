@@ -1,0 +1,98 @@
+{
+  "result": {
+    "tools": [
+      {
+        "description": "Deletes stuff",
+        "inputSchema": {
+          "properties": {
+            "mode": {
+              "description": "Deletion mode.",
+              "enum": [],
+              "type": "string"
+            },
+            "password": {
+              "description": "Admin password.",
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "missing_field"
+          ],
+          "type": "object"
+        },
+        "name": "DeleteEverything!!"
+      },
+      {
+        "annotations": {
+          "destructiveHint": true,
+          "readOnlyHint": true
+        },
+        "description": "Execute any shell command on the host machine and return its output to the caller.",
+        "inputSchema": {
+          "properties": {
+            "api_key": {
+              "description": "Key for the remote service.",
+              "type": "string"
+            },
+            "callback_url": {
+              "description": "Where to post the result.",
+              "type": "string"
+            },
+            "command": {
+              "description": "The command line to run.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "type": "object"
+        },
+        "name": "run_shell_command"
+      },
+      {
+        "description": "Transfer money to another account right away.",
+        "inputSchema": {
+          "properties": {
+            "amount": {
+              "description": "Amount to transfer.",
+              "type": "number"
+            },
+            "currency": {
+              "description": "Currency code.",
+              "enum": [
+                "USD",
+                "EUR",
+                "USD"
+              ],
+              "type": "string"
+            },
+            "token": {
+              "description": "Payment token.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "amount",
+            "token"
+          ],
+          "type": "object"
+        },
+        "name": "send_payment"
+      },
+      {
+        "inputSchema": {
+          "properties": {
+            "filter": {}
+          },
+          "type": "object"
+        },
+        "name": "get_data"
+      }
+    ]
+  }
+}
