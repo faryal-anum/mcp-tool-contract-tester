@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="MCP tool contract tester dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/><stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101b31"/><stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <text x="56" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">MCP Tool Contract Tester</text>
+  <text x="56" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#94a3b8">Model Context Protocol contract testing · agent guardrails · breaking-change detection in CI</text>
+  <rect x="962" y="44" width="182" height="38" rx="19" fill="none" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1053" y="69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#34d399">RELEASE GATE · PASS</text>
+
+  <!-- Score panel -->
+  <rect x="56" y="136" width="360" height="300" rx="20" fill="url(#panel)" stroke="#1e293b"/>
+  <text x="88" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2" fill="#64748b">WELL-DESIGNED SERVER</text>
+  <circle cx="236" cy="292" r="82" fill="none" stroke="#1e293b" stroke-width="16"/>
+  <circle cx="236" cy="292" r="82" fill="none" stroke="url(#accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="515 515" transform="rotate(-90 236 292)"/>
+  <text x="236" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700" fill="#f8fafc">100</text>
+  <text x="236" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94a3b8">of 100 · grade A</text>
+  <text x="236" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94a3b8">3 tools · 0 errors · 0 warnings</text>
+
+  <!-- Findings panel -->
+  <rect x="440" y="136" width="704" height="300" rx="20" fill="url(#panel)" stroke="#1e293b"/>
+  <text x="472" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2" fill="#64748b">RISKY SERVER · FINDINGS BY SEVERITY</text>
+  <text x="472" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#cbd5e1">Errors</text>
+  <rect x="580" y="200" width="420" height="16" rx="8" fill="#1e293b"/>
+  <rect x="580" y="200" width="272" height="16" rx="8" fill="#f87171"/>
+  <text x="1016" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f87171">11</text>
+  <text x="472" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#cbd5e1">Warnings</text>
+  <rect x="580" y="240" width="420" height="16" rx="8" fill="#1e293b"/>
+  <rect x="580" y="240" width="420" height="16" rx="8" fill="#fbbf24"/>
+  <text x="1016" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fbbf24">17</text>
+  <text x="472" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#cbd5e1">Score</text>
+  <rect x="580" y="280" width="420" height="16" rx="8" fill="#1e293b"/>
+  <text x="1016" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f87171">0 / F</text>
+
+  <g font-family="Consolas, monospace" font-size="13.5">
+    <rect x="472" y="322" width="312" height="34" rx="9" fill="#0b1220" stroke="#334155"/>
+    <text x="490" y="344" fill="#f87171">DESTRUCTIVE_WITHOUT_CONFIRMATION</text>
+    <rect x="800" y="322" width="312" height="34" rx="9" fill="#0b1220" stroke="#334155"/>
+    <text x="818" y="344" fill="#f87171">SECRET_PARAMETER</text>
+    <rect x="472" y="368" width="312" height="34" rx="9" fill="#0b1220" stroke="#334155"/>
+    <text x="490" y="390" fill="#fbbf24">PATH_PARAMETER_REVIEW</text>
+    <rect x="800" y="368" width="312" height="34" rx="9" fill="#0b1220" stroke="#334155"/>
+    <text x="818" y="390" fill="#fbbf24">UNBOUNDED_STRING</text>
+  </g>
+
+  <!-- Tool cards -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="56" y="464" width="264" height="150" rx="18" fill="url(#panel)" stroke="#1e293b"/>
+    <text x="84" y="504" font-family="Consolas, monospace" font-size="17" fill="#7dd3fc">search_notes</text>
+    <circle cx="288" cy="497" r="6" fill="#34d399"/>
+    <text x="84" y="536" font-size="14" fill="#94a3b8">Read-only search with bounded</text>
+    <text x="84" y="558" font-size="14" fill="#94a3b8">query, limit and sort enum.</text>
+    <text x="84" y="592" font-size="13" fill="#64748b">3 parameters · clean</text>
+
+    <rect x="344" y="464" width="264" height="150" rx="18" fill="url(#panel)" stroke="#1e293b"/>
+    <text x="372" y="504" font-family="Consolas, monospace" font-size="17" fill="#7dd3fc">create_note</text>
+    <circle cx="576" cy="497" r="6" fill="#34d399"/>
+    <text x="372" y="536" font-size="14" fill="#94a3b8">Typed title, body, visibility</text>
+    <text x="372" y="558" font-size="14" fill="#94a3b8">enum and validated tags.</text>
+    <text x="372" y="592" font-size="13" fill="#64748b">4 parameters · clean</text>
+
+    <rect x="632" y="464" width="264" height="150" rx="18" fill="url(#panel)" stroke="#1e293b"/>
+    <text x="660" y="504" font-family="Consolas, monospace" font-size="17" fill="#7dd3fc">delete_note</text>
+    <circle cx="864" cy="497" r="6" fill="#34d399"/>
+    <text x="660" y="536" font-size="14" fill="#94a3b8">Destructive, but guarded by a</text>
+    <text x="660" y="558" font-size="14" fill="#94a3b8">required confirm parameter.</text>
+    <text x="660" y="592" font-size="13" fill="#64748b">2 parameters · clean</text>
+
+    <!-- Diff card -->
+    <rect x="920" y="464" width="224" height="150" rx="18" fill="url(#panel)" stroke="#1e293b"/>
+    <text x="948" y="504" font-size="14" letter-spacing="2" fill="#64748b">DIFF v1 → v2</text>
+    <text x="948" y="548" font-size="30" font-weight="700" fill="#34d399">minor</text>
+    <text x="948" y="580" font-size="14" fill="#94a3b8">0 breaking · 4 additive</text>
+    <text x="948" y="602" font-size="13" fill="#64748b">tool added · optional param</text>
+  </g>
+
+  <text x="56" y="672" font-family="Consolas, monospace" font-size="14" fill="#7dd3fc">$ mcp-contract-tester check tools.json --min-score 80 --html report.html</text>
+  <text x="56" y="706" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Exit codes 0 pass · 1 gate failure or breaking change · 2 usage error — built for CI.</text>
+  <text x="1144" y="706" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">Faryal Anum · Software Engineer and Graphic Designer</text>
+</svg>
